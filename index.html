@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תגובה לפרטי</title>
+<meta name="description" content="מילה בתגובות, והודעה פרטית יוצאת אליה לבד. מדריך מלא בעברית להקמת מערכת תגובה אוטומטית לאינסטגרם, בלי לכתוב שורת קוד.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="תגובה לפרטי">
+<meta property="og:description" content="מילה בתגובות, והודעה פרטית יוצאת אליה לבד. מדריך מלא בעברית, בלי לכתוב שורת קוד.">
+<meta property="og:url" content="https://noazitoun.github.io/tguva-lefrati-template/">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* אותו מראה של דף הניהול של האוטומציות: רקע בהיר אחד, קלפים מעוגלים,
+   טרקוטה אחת, Varela Round לכותרות, ובלי מצב כהה, בדיוק כמו שם */
+:root{
+  color-scheme:light;
+  --card:#fffdfb;
+  --wash:#fffaf8;
+  --code:#f6efec;
+  --line:#efe6e0;
+  --line-2:#e0c7bf;
+  --ink:#3b3330;
+  --ink-soft:#7c6f69;
+  --accent:#b46255;
+  --accent-ink:#8d4f45;
+  --accent-tint:#f3ded8;
+  --accent-wash:#fdf1ed;
+  --on-accent:#ffffff;
+  --good:#3f6b53;
+  --stop:#9b4040;
+  --shadow:0 18px 40px -26px rgba(90,70,62,.35);
+  --font-display:"Varela Round",Assistant,system-ui,sans-serif;
+  --font-body:Assistant,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  direction:rtl;
+  text-align:right;
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.7;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 80% at 88% -10%, #f6d9cd 0%, transparent 58%),
+    radial-gradient(100% 70% at 8% 4%, #e2d8ef 0%, transparent 60%),
+    radial-gradient(120% 90% at 50% 108%, #d3e4f2 0%, transparent 62%),
+    #fbf7f4;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+.inner{
+  max-width:860px;
+  margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+}
+h1,h2,h3,.num,.display{font-family:var(--font-display);font-weight:400;letter-spacing:0;text-wrap:balance;margin:0}
+h1{font-size:clamp(27px,5.4vw,40px);line-height:1.22}
+h2{font-size:clamp(20px,3vw,25px);line-height:1.3}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* פתיח: קלפים בהירים על הרקע, בלי פס כהה */
+.hero{padding-top:34px}
+.hero .inner{display:grid;grid-template-columns:1.25fr .85fr;gap:30px;align-items:start}
+.hero .words{display:flex;flex-direction:column;gap:15px;min-width:0}
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:13px;
+  padding:3px 12px;
+  border-radius:999px;
+  background:var(--accent-tint);
+  color:var(--accent-ink);
+  align-self:flex-start;
+}
+.hero .lede{font-size:clamp(16px,2vw,18px);color:var(--ink-soft);max-width:52ch}
+.thread{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bub{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px 18px 18px 18px;
+  padding:11px 15px;
+  font-size:15.5px;
+  line-height:1.55;
+  max-width:30ch;
+  box-shadow:var(--shadow);
+}
+.bub.mine{background:var(--accent);border-color:transparent;color:var(--on-accent);margin-inline-start:auto;border-radius:18px 6px 18px 18px}
+.bub .who{display:block;font-size:12px;opacity:.72;margin-bottom:3px}
+.thread .caption{font-size:13px;color:var(--ink-soft);line-height:1.5}
+@media (max-width:700px){
+  .hero .inner{grid-template-columns:1fr;gap:24px}
+  .bub{max-width:min(100%,32ch)}
+}
+
+/* גוף הדף: כל פרק הוא קלף, כמו בדף הניהול */
+main.inner{display:flex;flex-direction:column;gap:22px;padding-top:26px;padding-bottom:16px}
+section{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.head .tag{
+  font-family:var(--font-display);
+  font-size:13px;
+  padding:3px 12px;
+  border-radius:999px;
+  background:var(--accent-tint);
+  color:var(--accent-ink);
+  align-self:flex-start;
+}
+
+/* שלושה שלבים */
+.step{display:grid;grid-template-columns:2.6rem 1fr;gap:3px 1rem;align-items:baseline;padding-block:15px}
+.step + .step{border-top:1px solid var(--line)}
+.step .num{font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.step h3{font-size:17.5px}
+.step p{grid-column:2;font-size:15.5px;color:var(--ink-soft);line-height:1.6;min-width:0}
+@media (max-width:460px){.step{grid-template-columns:2rem 1fr}.step .num{font-size:21px}}
+
+/* מה צריך */
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.needs .item{padding-block:15px;border-top:1px solid var(--line);min-width:0;display:flex;flex-direction:column;gap:3px}
+.needs .item:nth-child(-n+2){border-top:0;padding-top:0}
+.needs .item .display{font-size:16.5px}
+.needs .item span{font-size:15px;color:var(--ink-soft);line-height:1.6}
+@media (max-width:620px){
+  .needs{grid-template-columns:1fr}
+  .needs .item:nth-child(2){border-top:1px solid var(--line);padding-top:15px}
+}
+
+/* הערה בקופסה מעוגלת */
+.callout{
+  margin-top:18px;
+  background:var(--wash);
+  border:1px solid var(--line);
+  padding:14px 16px;
+  border-radius:14px;
+  font-size:15.5px;
+  line-height:1.65;
+}
+.callout.warm{background:var(--accent-wash);border-color:var(--line-2)}
+
+/* שתי רשימות */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:620px){.two{grid-template-columns:1fr;gap:22px}}
+.two .display{font-size:15.5px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.marked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.marked li{font-size:15.5px;line-height:1.6;padding-inline-start:1.7em;position:relative;min-width:0}
+.marked li::before{
+  position:absolute;
+  inset-inline-start:0;
+  top:0;
+  font-family:var(--font-display);
+  font-size:14px;
+}
+.marked.no li::before{content:"\00d7";color:var(--stop)}
+.marked.yes li::before{content:"\2713";color:var(--good)}
+
+/* רשימה רגילה */
+.plain{margin:0;padding-inline-start:1.15em;display:flex;flex-direction:column;gap:10px}
+.plain li{font-size:16px;line-height:1.6}
+.plain li::marker{color:var(--accent)}
+
+/* פרומפט */
+.start{display:flex;flex-direction:column;gap:16px}
+.prompt{
+  background:var(--code);
+  border-radius:14px;
+  padding:18px;
+  font-size:14.5px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  max-height:340px;
+  overflow:auto;
+  min-width:0;
+}
+.copy{
+  font-family:var(--font-display);
+  font-size:15.5px;
+  background:var(--accent);
+  color:var(--on-accent);
+  border:0;
+  border-radius:999px;
+  padding:11px 26px;
+  cursor:pointer;
+  align-self:flex-start;
+  transition:filter .18s ease,transform .18s ease;
+}
+.copy:hover{filter:brightness(1.05)}
+.copy:active{transform:translateY(1px)}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.copy[data-done="1"]{background:var(--good)}
+.caption{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+
+/* תחתית */
+.foot{padding-block:10px 48px}
+.foot .inner{display:flex;flex-direction:column;gap:12px}
+.foot p{font-size:14.5px;line-height:1.7;color:var(--ink-soft)}
+.foot a{color:var(--accent)}
+.foot .sig{font-family:var(--font-display);font-size:14.5px;color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="words">
+      <span class="eyebrow">בונות בעצמנו</span>
+      <h1>מילה בתגובות, והודעה יוצאת אליה לבד</h1>
+      <p class="lede">מי שמגיבה מילת מפתח על הריל שלך מקבלת ממך הודעה פרטית עם הקישור, תוך שניות, גם בשתיים בלילה. בונות את זה פעם אחת מול Claude, דרך הממשק הרשמי של אינסטגרם, ומשם זה רץ לבד בלי תשלום חודשי ובלי מנוי לכלי חיצוני.</p>
+    </div>
+    <div class="thread">
+      <div class="bub"><span class="who">בתגובות לריל</span>אפשר את הקישור? 🙏</div>
+      <div class="bub mine"><span class="who">התגובה שלך, אוטומטית</span>שלחתי לך בפרטי 💌</div>
+      <div class="bub mine"><span class="who">בהודעה הפרטית</span>הנה הקישור שביקשת, תיהני 🤍</div>
+      <p class="caption">איור להמחשה. בדף הניהול שלך את קובעת את המילים, את ההודעה ואת הכפתור</p>
+    </div>
+  </div>
+</header>
+
+<main class="inner">
+
+  <section>
+    <div class="head">
+      <span class="tag">שלושה שלבים</span>
+      <h2>איך זה עובד</h2>
+    </div>
+    <div class="step">
+      <span class="num">1</span>
+      <h3>היא מגיבה מילה</h3>
+      <p>על ריל, על פוסט, בתשובה לסטורי או בהודעה אלייך</p>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>השרת שלך מזהה</h3>
+      <p>תוכנה קטנה שרצה אצלך בענן ומחפשת את המילה שהגדרת</p>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>ההודעה נשלחת</h3>
+      <p>הודעה פרטית עם הקישור, ואם תרצי גם תגובה פומבית מתחתיה</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">לפני שמתחילות</span>
+      <h2>מה צריך מראש</h2>
+    </div>
+    <div class="needs">
+      <div class="item"><span class="display">מחשב עם Claude</span><span>מק או ווינדוס, עם מנוי פעיל. Claude הוא זה שכותב ומתקין את הכול, ולכן זה לא עובד מהטלפון</span></div>
+      <div class="item"><span class="display">אינסטגרם מקצועי</span><span>חשבון עסקי או חשבון יוצר, שמחובר לתיק עסקי במטא. לא בטוחה? Claude יבדוק איתך</span></div>
+      <div class="item"><span class="display">חשבון Cloudflare</span><span>שם רצה התוכנה הקטנה. נרשמות בחינם, בלי כרטיס אשראי</span></div>
+      <div class="item"><span class="display">שעה בשקט</span><span>רוב הזמן הולך על מסכי ההרשאות של מטא, ולא על הקוד</span></div>
+    </div>
+    <div class="callout">הרמה בינונית. לא כותבות שורת קוד אחת, אבל יש כמה מסכים באנגלית אצל מטא, ו־Claude מדריך על כל לחיצה. עדיף לפנות לזה זמן ברוגע ולא בין לבין</div>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">בחשבון שלך</span>
+      <h2>מה את עושה בעצמך</h2>
+    </div>
+    <p style="max-width:62ch">Claude כותב את הקוד ומתקין הכול, אבל שלושה דברים הוא לא יכול לעשות במקומך, כי הם בתוך חשבון האינסטגרם שלך. רוב מי שנתקעת, נתקעת באחד מהשלושה. עושות אותם לפי הסדר הזה.</p>
+    <div class="step" style="margin-top:14px">
+      <span class="num">1</span>
+      <h3>להפוך את האינסטגרם לחשבון מקצועי</h3>
+      <p>הגדרות ← סוג החשבון והכלים ← מעבר לחשבון מקצועי. באנגלית: <span dir="ltr" style="unicode-bidi:isolate">Settings &gt; Account type and tools &gt; Switch to professional account</span>. חשבון פרטי לא יכול להתחבר בכלל</p>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>לחבר את החשבון לדף פייסבוק</h3>
+      <p>בלי זה מסך ההרשאות של מטא לא יראה את החשבון שלך, וגם המתג שבשלב הבא לא יופיע. אין לך דף? יוצרות אחד חדש וריק, הוא לא חייב להיות פעיל</p>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>להדליק את הגישה להודעות</h3>
+      <p>באפליקציית אינסטגרם: הגדרות ← הודעות ותשובות לסטורי ← שליטה בהודעות ← כלים מחוברים, ולהדליק את «אפשרו גישה להודעות». באנגלית: <span dir="ltr" style="unicode-bidi:isolate">Settings &gt; Messages and story replies &gt; Message controls &gt; Connected tools &gt; Allow access to messages</span>. <strong>זה המתג שהכי הרבה פעמים שכוח</strong>, ובלעדיו ההודעות פשוט לא מגיעות למערכת, בלי שום הודעת שגיאה</p>
+    </div>
+    <div class="callout">המתג הזה מופיע רק בחשבון מקצועי שמחובר לדף פייסבוק. אם לא מצאת אותו, כנראה אחד משני השלבים הקודמים עוד לא הושלם</div>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">הדלת הרשמית</span>
+      <h2>זה בטוח לחשבון?</h2>
+    </div>
+    <p style="max-width:62ch">כן, וזו אותה דלת בדיוק שכלי התגובות בתשלום עוברים בה. את פותחת אפליקציה רשמית אצל מטא ומדברת עם אינסטגרם דרך הממשק הרשמי שלה.</p>
+    <div class="two" style="margin-top:26px">
+      <div>
+        <p class="display">מה מטא חוסמת</p>
+        <ul class="marked no">
+          <li>בוטים שמקבלים את הסיסמה שלך</li>
+          <li>תוכנות שלוחצות במקומך בדפדפן או בטלפון</li>
+          <li>הודעות המוניות למי שלא פנה אלייך</li>
+        </ul>
+      </div>
+      <div>
+        <p class="display">מה את בונה כאן</p>
+        <ul class="marked yes">
+          <li>בלי סיסמה. מאשרת הרשאה במסך של אינסטגרם עצמו, ואפשר לבטל אותה בכל רגע</li>
+          <li>Claude כותב את הקוד ולא נכנס לחשבון שלך</li>
+          <li>הודעה אחת, רק למי שהגיבה או כתבה לך</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warm">אף אחד לא יכול להבטיח מה מטא תעשה. היא יכולה לשנות כללים, לבקש לבדוק את האפליקציה או להגביל אותה. השימוש באחריותך, וכדאי להתחיל בעדינות עם מילת מפתח אחת</div>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">הפרומפט</span>
+      <h2>מתחילות</h2>
+    </div>
+    <div class="start">
+      <p style="max-width:62ch">פותחות את אפליקציית Claude במחשב, עוברות למצב Code, לוחצות New session ובוחרות ב־Select folder תיקייה חדשה וריקה. מעתיקות את הטקסט הבא ומדביקות בשיחה. משם Claude מדריך שלב אחרי שלב ומחכה לכן בכל שלב.</p>
+      <button class="copy" id="copyBtn" type="button">העתקת הפרומפט</button>
+      <div class="prompt" id="promptText">אני רוצה להקים מערכת שעונה אוטומטית באינסטגרם: מי שמגיבה מילת מפתח על ריל או פוסט שלי, מגיבה לסטורי או שולחת לי הודעה עם המילה, תקבל ממני אוטומטית הודעה פרטית עם קישור.
+
+יש לזה תבנית מוכנה וחינמית בגיטהאב. תוריד אותה לתיקייה הזאת:
+https://github.com/noazitoun/tguva-lefrati-template
+
+אחר כך תקרא את הקובץ SETUP.md שבתוכה ותקים איתי את המערכת לפי ההוראות שבו, מההתחלה ועד הסוף.
+
+איך אני רוצה שתעבוד איתי:
+
+אני לא מתכנתת. תדבר איתי בעברית פשוטה, בלי מונחים טכניים. אם אתה חייב מונח באנגלית, תסביר אותו במילים שלי.
+
+שלב אחד בכל פעם. בכל שלב תגיד לי משפט אחד על מה אנחנו עושים, ואז בדיוק על מה ללחוץ.
+
+אחרי כל שלב תעצור ותחכה שאכתוב "עשיתי". אל תמשיך לפני זה.
+
+כשאתה אומר לי ללחוץ על כפתור, תכתוב את השם שלו בדיוק כמו שהוא מופיע לי במסך.
+
+לעולם אל תבקש ממני להדביק בצ'אט סיסמה, מפתח או קוד סודי. אם צריך להכניס סוד, תן לי פקודה שאני מריצה בעצמי, או קובץ שאני פותחת ומדביקה בו.
+
+אם אני לא מוצאת משהו במסך, אל תנחש. תשאל אותי מה אני רואה, ואם צריך אשלח לך צילום מסך.
+
+אם משהו נכשל, תגיד לי בפשטות מה קרה ומה אנחנו עושים כדי לתקן.
+
+אל תמחק ואל תשנה שום דבר בחשבון האינסטגרם, הפייסבוק או הענן שלי בלי לשאול אותי קודם.
+
+בסוף התהליך אני רוצה שני דברים: מערכת שעובדת ובדקנו אותה יחד על מילת מפתח אחת, וקובץ הוראות קצר בעברית שבו כתוב איך אני מוסיפה מילת מפתח חדשה בעצמי ומה לעשות אם משהו מפסיק לעבוד.</div>
+      <p class="caption">יקפצו חלונות אישור במהלך העבודה, למשל להרצת פקודה או ליצירת קובץ. מאשרות. כשצריך להדביק מפתח, Claude ייתן פקודה להריץ בלשונית Terminal, ומדביקות שם ולא בצ'אט</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">כשזה כבר רץ</span>
+      <h2>אחרי שזה עובד</h2>
+    </div>
+    <ul class="plain">
+      <li><strong>כמה מילים לחוק אחד</strong>, מופרדות בפסיקים, למשל "קישור, לינק, אשמח". מספיק שאחת מהן תופיע בתגובה</li>
+      <li><strong>כפתור בהודעה</strong>, טקסט קצר וקישור, במקום להדביק כתובת ארוכה. אם מטא דוחה את הכפתור, הקישור נשלח בסוף ההודעה</li>
+      <li><strong>תגובה פומבית</strong> בכמה נוסחים, שורה לכל נוסח, ואחד נבחר באקראי כדי שלא תהיה אותה תגובה מתחת לכולן</li>
+      <li><strong style="font-variant-numeric:tabular-nums">150 הודעות בשעה</strong>. מעבר לזה נכנסות לתור ונשלחות בשעה שאחרי, כדי להישאר בתוך הכללים של מטא</li>
+      <li><strong>לא להפעיל שני כלים על אותה מילה</strong>, אחרת היא תקבל שתי הודעות</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">הכללים של מטא</span>
+      <h2>מה לא יעבוד, גם כשהכול מוגדר נכון</h2>
+    </div>
+    <p style="max-width:62ch">אלה לא מגבלות של המערכת שלך אלא של אינסטגרם עצמה, והן חלות על כל כלי, גם על אלה שמשלמים עליהם כל חודש. שווה להכיר אותן לפני ולא אחרי.</p>
+    <ul class="marked no" style="margin-top:24px">
+      <li><strong>אי אפשר לכתוב למי שלא פנתה אלייך.</strong> היא חייבת להגיב, לענות לסטורי או לשלוח הודעה. אין שליחה יזומה לרשימה</li>
+      <li><strong>24 שעות מההודעה האחרונה שלה.</strong> אחרי זה החלון נסגר, והמערכת תקבל סירוב מאינסטגרם</li>
+      <li><strong>שבעה ימים על תגובה</strong> לפוסט או לריל, ותשובה אחת בלבד לכל תגובה</li>
+      <li><strong>התשובה לתגובה לא פותחת שיחה.</strong> רק אם היא עונה להודעה שלך נפתח חלון של 24 שעות להמשך, ולכן כדאי שההודעה תזמין אותה לענות</li>
+      <li><strong>על ריל נסיוני אי אפשר להגיב בכלל</strong>, ולכן אוטומציה שמחכה למילה בתגובות לא תעבוד עליו לעולם</li>
+      <li><strong>תגובה שאת כותבת על הפוסט שלך</strong> לא מפעילה שום דבר</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head">
+      <span class="tag">כשזה לא עובד</span>
+      <h2>לבדוק לפי הסדר</h2>
+    </div>
+    <p style="max-width:62ch">לא לשנות שלושה דברים ביחד. לרדת שלב אחרי שלב ולעצור ברגע שמצאת איפה זה נקטע.</p>
+    <ul class="plain" style="margin-top:24px">
+      <li><strong>התגובה בכלל הגיעה למערכת?</strong> אם לא, כנראה המתג של הגישה להודעות כבוי, או שהחיבור לאינסטגרם נותק</li>
+      <li><strong>המילה זוהתה?</strong> לוודא שהיא כתבה בדיוק את המילה שהגדרת, ושאין חוק אחר עם מילה נפוצה יותר שתופס אותה קודם</li>
+      <li><strong>השליחה אושרה?</strong> אם כתוב שההודעה מחוץ לחלון המותר, עברו 24 שעות או שהתגובה ישנה משבעה ימים. זה לא תקלה, זה הכלל</li>
+      <li><strong>היא קיבלה ולא לחצה?</strong> זאת כבר לא בעיה טכנית אלא הודעה שצריך לשפר</li>
+    </ul>
+    <div class="callout warm">לפני שמפעילות על קהל אמיתי: לבקש מחברה או מבן משפחה לכתוב את המילה, ולראות בעיניים שההודעה נוחתת. בדיקה אחת של שתי דקות חוסכת פוסט שלם שבו שום דבר לא יצא</div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p>הקוד שבבסיס המערכת פתוח וחופשי לשימוש, ואפשר לראות אותו במלואו ב־<a href="https://github.com/noazitoun/tguva-lefrati-template" target="_blank" rel="noopener">גיטהאב</a>. Claude מוריד משם עותק ומקים לך מערכת נפרדת לגמרי, שרצה בחשבון שלך בלבד.</p>
+    <p class="sig">הדף הזה נכתב בשבילך, כדי שתדעי בדיוק למה את נכנסת לפני שאת מתחילה</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn');
+  var src=document.getElementById('promptText');
+  if(!btn||!src)return;
+  btn.addEventListener('click',function(){
+    var text=src.innerText;
+    var done=function(){
+      btn.textContent='הועתק 🤍';
+      btn.dataset.done='1';
+      setTimeout(function(){btn.textContent='העתקת הפרומפט';btn.dataset.done='';},2400);
+    };
+    function select(){
+      var r=document.createRange();
+      r.selectNodeContents(src);
+      var s=window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      btn.textContent='סומן, העתיקי עם Cmd C';
+      setTimeout(function(){btn.textContent='העתקת הפרומפט';},3200);
+    }
+    try{
+      navigator.clipboard.writeText(text).then(done,function(){select();});
+    }catch(e){select();}
+  });
+})();
+</script>
+
+</body>
+</html>
