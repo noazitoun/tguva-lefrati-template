@@ -1,0 +1,24 @@
+name = "tguva-lefrati"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# כל 5 דקות: שולח מה שממתין בתור, מחדש טוקן כשצריך, ומנקה ישן
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tguva-lefrati"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+GRAPH_VERSION = "v26.0"
+MAX_PER_HOUR = "150"
+BRAND_NAME = "REPLACE_WITH_BRAND_NAME"
+CONTACT_EMAIL = "REPLACE_WITH_CONTACT_EMAIL"
+
+# סודות (נכנסים עם `npx wrangler secret put <NAME>`, לא כאן):
+#   IG_APP_ID        מזהה האפליקציה מהדשבורד של מטא
+#   IG_APP_SECRET    הסוד של האפליקציה
+#   VERIFY_TOKEN     מחרוזת אקראית שמדביקים גם בהגדרות ה-Webhook במטא
+#   ADMIN_PASSWORD   הסיסמה לדף הניהול
